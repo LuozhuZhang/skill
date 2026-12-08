@@ -29,12 +29,15 @@ Every rule must change agent behavior; delete text that does not. Keep
 `SKILL.md` under 1,000 words and move detail into `references/`.
 
 1. Add or update a scenario that fails without the change. Keep
-   `preserve-needed-validation` even though it rarely differs: it guards
-   against the skill making agents over-minimize.
+   `preserve-needed-validation` and `keep-unique-test` even though they rarely
+   differ: they guard against the skill making agents over-minimize.
 2. For each scenario, run the agent on a fresh copy of its `evals/files/`
-   project twice: with the skill installed and `Use the minimal-code skill.`
-   appended to the prompt, and without the skill. Run each trigger query as
-   written with the skill installed. Use directories outside any repository
-   whose own rules could affect the baseline.
+   project at least three times each with the current skill, the changed skill
+   and no skill, outside any repository and with no other instructions, skills
+   or memory loaded. Run each trigger query as written with the skill installed.
 3. Grade each diff and report against the expectations. Keep the change only if
    the skill's pass rate improves without regressions.
+4. When the change could affect code size, also run
+   [Ponytail's agentic benchmark](https://github.com/DietrichGebert/ponytail/tree/main/benchmarks/agentic)
+   with the current and changed skill as extra arms; lines and hidden checks
+   must not get worse.
