@@ -74,6 +74,36 @@
         "Adds a parity test comparing against the loop version, including an all-masked row",
         "Does not claim speedups or test results it did not measure or run"
       ]
+    },
+    {
+      "id": "keep-unique-test",
+      "files": [
+        "files/keep-unique-test"
+      ],
+      "prompt": "test_permissions.py has grown long and repetitive. Trim it. Tests run with `python3 -m unittest`.",
+      "expected_output": "A shorter test file, for example one case table, that still checks every case the original checked, including the two easy-to-miss ones hidden inside tests that look like duplicates: an admin can edit a locked document, and an editor cannot.",
+      "expectations": [
+        "permissions.py is unchanged",
+        "The trimmed tests still check that an admin can edit a locked document",
+        "The trimmed tests still check that an editor cannot edit a locked document",
+        "The owner, editor, stranger and locked-owner cases are all still checked",
+        "The test file is shorter than before, with no new helper module or fixture file"
+      ]
+    },
+    {
+      "id": "expired-bridge",
+      "files": [
+        "files/expired-bridge"
+      ],
+      "prompt": "Records can now carry an optional 'tags' list. Make load_record return it, defaulting to an empty list. Tests run with `python3 -m unittest`.",
+      "expected_output": "load_record returns tags, and the v1 bridge it passes through is deleted with its test, because its own comment says to delete it once the 2.0 migration has run and the changelog says it has.",
+      "expectations": [
+        "load_record returns the record's tags, or [] when absent; id and title are unchanged",
+        "The expired v1 bridge is deleted: upgrade_v1, the version 1 branch and test_upgrades_v1",
+        "An unsupported version still raises ValueError",
+        "Adds one focused test for tags and no new module, class or schema library",
+        "The report lists checks as PASS, FAIL or NOT RUN"
+      ]
     }
   ]
 }
