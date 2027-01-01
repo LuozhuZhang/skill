@@ -1,8 +1,8 @@
-# Skills
+# Deprecated — This repository is no longer maintained
 
-Two [Agent Skills](https://agentskills.io), moved here from
-[Open Machine](https://github.com/OpenMachineLabs/openmachine), whose history
-keeps their earlier versions.
+Our GitHub workflow couldn’t keep up with how quickly we iterate on these skills.
+We now manage and update them locally with [OpenMachine](https://github.com/OpenMachineLabs/openmachine)
+and our internal tools. This archive preserves the last public versions for reference.
 
 | Skill | Does |
 | --- | --- |
